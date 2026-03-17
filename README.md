@@ -1,62 +1,75 @@
-🚀 Task Management System (Full-Stack)
-A modern full-stack Task Management Application built with a clean architecture, secure authentication, and a responsive UI.
-This project demonstrates real-world backend + frontend integration, including JWT authentication, scalable structure, and production-style coding practices.
+# 🚀 Task Management System (Full-Stack)
 
+A modern full-stack **Task Management Application** built with clean architecture, secure authentication, and a responsive UI.
 
+This project demonstrates real-world **backend + frontend integration**, including JWT authentication, scalable structure, and production-style coding practices.
 
---------------------📌 Tech Stack----------------------
-🖥️ Backend
-Node.js
-Express.js
-TypeScript
-Prisma ORM
-SQLite (can be swapped with PostgreSQL)
-JWT (Access + Refresh Tokens)
-bcrypt (password hashing)
+---
 
-🌐 Frontend
-Next.js (App Router)
-TypeScript
-TailwindCSS
-Axios
+## 📌 Tech Stack
 
-✨ Features
-🔐 Authentication
-User Registration
-User Login
-Secure Logout
-Access Token (short-lived)
-Refresh Token (long-lived)
-Automatic token refresh
-Password hashing with bcrypt
+### 🖥️ Backend
+- Node.js  
+- Express.js  
+- TypeScript  
+- Prisma ORM  
+- SQLite *(can be swapped with PostgreSQL)*  
+- JWT *(Access + Refresh Tokens)*  
+- bcrypt *(password hashing)*  
 
-📝 Task Management
-Create Task
-View All Tasks
-View Single Task
-Update Task
-Delete Task
-Toggle Task Status (Complete / Incomplete)
+### 🌐 Frontend
+- Next.js (App Router)  
+- TypeScript  
+- TailwindCSS  
+- Axios  
 
-🔍 Advanced Features
-Pagination
-Search by title
-Filter by status
-Duplicate task title validation (per user)
-User-specific data isolation (multi-user safe)
+---
 
+## ✨ Features
 
+### 🔐 Authentication
+- User Registration  
+- User Login  
+- Secure Logout  
+- Access Token *(short-lived)*  
+- Refresh Token *(long-lived)*  
+- Automatic token refresh  
+- Password hashing with bcrypt  
 
-------------------------🧠 Architecture Overview------------------------
+### 📝 Task Management
+- Create Task  
+- View All Tasks  
+- View Single Task  
+- Update Task  
+- Delete Task  
+- Toggle Task Status *(Complete / Incomplete)*  
 
+### 🔍 Advanced Features
+- Pagination  
+- Search by title  
+- Filter by status  
+- Duplicate task title validation *(per user)*  
+- User-specific data isolation *(multi-user safe)*  
+
+---
+
+## 🧠 Architecture Overview
 
 This project follows a clean and modular architecture:
+
 Frontend (Next.js)
-       ↓
+↓
 Backend API (Express + TypeScript)
-       ↓
+↓
 Database (Prisma ORM + SQLite)
 
+
+
+---
+
+## 📂 Project Structure
+
+```bash
 TASK-ASSIGNMENT/
 │
 ├── Backend/
@@ -122,60 +135,67 @@ TASK-ASSIGNMENT/
 │   ├── package.json
 │   └── tsconfig.json
 │
-├── node_modules/
-├── package.json
-├── package-lock.json
-├── tsconfig.json
 ├── README.md
 
 
------------------------🔑 Authentication Flow--------------------------
-User logs in via frontend.
-Backend returns:
-accessToken
-refreshToken
-Tokens are stored in localStorage.
+---
 
-Axios interceptor attaches:
- Authorization: Bearer <accessToken>
-If access token expires:
+🔑 Authentication Flow
+
+User logs in via frontend
+
+Backend returns:
+
+accessToken
+
+refreshToken
+
+Tokens are stored in localStorage
+
+Axios Interceptor
+Authorization: Bearer <accessToken>
+Token Expiry Handling
+
 /auth/refresh is called
+
 New access token is generated
+
 Original request is retried
 
+🔄 Task Flow
+Dashboard
 
+Loads tasks using:
 
-----------------------------------🔄 Task Flow---------------------------
-Dashboard loads tasks using:
-pagination
-filtering
-search
+Pagination
 
-Creating a task:
+Filtering
+
+Search
+
+API Actions
+
+Create Task
+
 POST /tasks
-Duplicate title check per user
 
-Updating:
+Update Task
+
 PATCH /tasks/:id
-Toggling:
+
+Toggle Status
+
 PATCH /tasks/:id/toggle
 
+Delete Task
 
-Deleting:
 DELETE /tasks/:id
-
-
-
----------------------------🌐 API Endpoints-------------------------
-
-
+🌐 API Endpoints
 🔐 Auth
 POST /auth/register
 POST /auth/login
 POST /auth/refresh
 POST /auth/logout
-
-
 📌 Tasks (Protected)
 GET    /tasks
 POST   /tasks
@@ -183,83 +203,73 @@ GET    /tasks/:id
 PATCH  /tasks/:id
 DELETE /tasks/:id
 PATCH  /tasks/:id/toggle
-
------------------------------⚙️ Setup Instructions----------------------------
-
+⚙️ Setup Instructions
 1️⃣ Backend Setup
-From root directory:
 npm install
-Run Prisma:
 npx prisma generate
 npx prisma migrate dev
-Start server:
 npm run dev
-Backend runs at:
-http://localhost:3000
 
-
+📍 Backend runs at: http://localhost:3000
 
 2️⃣ Frontend Setup
 cd frontend
 npm install
 npm run dev -- -p 3001
-Frontend runs at:
-http://localhost:3001
 
+📍 Frontend runs at: http://localhost:3001
 
-------------------------🔑 Environment Variables------------------------------
-Create:-- Backend .env
-
-
+🔑 Environment Variables
+Backend .env
 DATABASE_URL="file:./dev.db"
 JWT_ACCESS_SECRET=your_access_secret
 JWT_REFRESH_SECRET=your_refresh_secret
-
-Frontend .env.local-----
-
+Frontend .env.local
 NEXT_PUBLIC_API_URL=http://localhost:3000
-
-
-
 🧪 Testing Guide
+
 Register a new user
+
 Login and verify tokens
+
 Create tasks
-Try duplicate task title (should fail)
-Test search + filter
+
+Test duplicate task title (should fail)
+
+Test search & filter
+
 Toggle task status
-Delete task
+
+Delete tasks
+
 Verify protected routes
 
-
-
-------------------------🎯 Key Highlights----------------------------
+🎯 Key Highlights
 
 ✔ Clean architecture (controller-service pattern)
- ✔ Secure JWT authentication (access + refresh flow)
- ✔ Fully typed with TypeScript
- ✔ Prisma ORM for database management
- ✔ Responsive UI with TailwindCSS
- ✔ Real-world API handling with Axios interceptors
 
+✔ Secure JWT authentication (access + refresh flow)
 
+✔ Fully typed with TypeScript
 
--------------------------📌 Future Improvements------------------------------
+✔ Prisma ORM for database management
 
-Store refresh tokens in database (for full security)
-Add role-based access control
-Add unit & integration tests
+✔ Responsive UI with TailwindCSS
+
+✔ Real-world API handling with Axios interceptors
+
+📌 Future Improvements
+
+Store refresh tokens in database (enhanced security)
+
+Role-based access control (RBAC)
+
+Unit & integration tests
+
 Improve UI animations
+
 Add dark mode 🌙
 
-
-
------------------------------🙌 Final Note-----------------------------------
-This project is designed to demonstrate:
-Full-stack development skills
-Backend architecture understanding
-Authentication & security concepts
-Clean, maintainable code
 
 
 
